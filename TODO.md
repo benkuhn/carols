@@ -7,7 +7,6 @@
 - Joseph est bien marie
 - I Wonder as I Wander
 - Huron Carol
-- Tomorrow Shall Be my Dancing Day (Holst?)
 - The Cherry Tree Carol (Vaughan Williams from 12 traditional carols)
 - Descants for Angels we have Heard and O Come All Ye Faithful
 
