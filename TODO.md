@@ -9,7 +9,6 @@
 - Huron Carol
 - Tomorrow Shall Be my Dancing Day (Holst?)
 - The Cherry Tree Carol (Vaughan Williams from 12 traditional carols)
-- Personent Hodie (O'Dorney or Holst)
 - Descants for Angels we have Heard and O Come All Ye Faithful
 
 ## Typesetting questions
