@@ -20,15 +20,15 @@ sopMusic = \relative c' {
   g4 fis g |
   a( b) c |
   d( c) b |
-  a2 \bar "||" b4 |
+  a2 b4 |
   g( fis) g |
   a( b) c |
   d( c) b |
-  a2 \bar "||" b8[ c] |
+  a2 b8[ c] |
   d2 b4 |
   c2 b4 |
   a( g) b |
-  a2 \bar "||" d,4 |
+  a2 d,4 |
   g2 a4 |
   b( c) d |
   c( b) a |
@@ -88,14 +88,16 @@ altoWords = \lyricmode {
 }
 altoWordsII = \lyricmode {
   \set stanza = #"2. "
-  Then was I born of a vir -- gin pure,
+  Then was __ _ I
+  \set ignoreMelismata = ##t born of \unset ignoreMelismata
+  a vir -- gin pure,
   Of her I took flesh -- ly sub -- stance;
   Thus was I knit to man’s na -- ture,
   To call my true love to my dance:
 }
 altoWordsIII = \lyricmode {
   \set stanza = #"3. "
-  In a man -- ger laid and wrapped I was,
+  In~a man -- _ ger laid and wrapped I was,
   So ve -- ry poor, this was my chance,
   Be -- twixt an ox and~a
   \set ignoreMelismata = ##t sil -- ly \unset ignoreMelismata
