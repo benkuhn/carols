@@ -58,7 +58,7 @@ sopMusic = \relative c'' {
 }
 % words sung by the sopranos only
 sopWords = \lyricmode {
-  \repeat unfold 15 { \skip 1 }
+  \repeat unfold 18 { \skip 1 }
   thou lit -- tle ti -- ny Child,
 }
 
