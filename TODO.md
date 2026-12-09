@@ -3,7 +3,6 @@
 ## Carols to add
 
 - Heir of all the Waiting Ages
-- People, Look East
 - Carol of the Birds
 - Joseph est bien marie
 - I Wonder as I Wander
