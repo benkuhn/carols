@@ -19,24 +19,22 @@
 \begin{document}
 
 %%% cover
-% images/cover_wrap.jpg is an 11x8.5in wraparound (792x612bp): its right
-% half is the outside front cover and its left half the outside back. In
-% booklet mode the first and last pages print side by side on the outer
-% sheet, so the halves meet at the fold. Home printers can't print to the
-% edge, so the painting gets an even white border on the three outer edges
-% of each cover and none at the fold.
+% images/cover_wrap.jpg is an 11x8.5in wraparound (792x612bp) that fades to
+% white at its outer edges: its right half is the outside front cover and
+% its left half the outside back. In booklet mode the first and last pages
+% print side by side on the outer sheet, so the halves meet at the fold.
 %
 % Positions are in "logical" points of the 5.5x8.5in (396x612bp) page, so
 % the cover scales with the page in handout mode like the carols do.
 \newlength{\lp}
-\newcommand{\coverimage}[2]{% #1 = x of the image's left edge, #2 = trim
+\newcommand{\coverimage}[1]{% #1 = trim selecting the half
   \AddToShipoutPictureBG*{\setlength{\lp}{\dimexpr\paperheight/612\relax}%
-    \setlength{\unitlength}{\lp}\AtPageCenter{\put(#1,-284.4){%
-      \includegraphics[width=374.4\lp,clip,trim=#2]{cover_wrap}}}}}
+    \setlength{\unitlength}{\lp}\AtPageCenter{\put(-198,-306){%
+      \includegraphics[width=396\lp,height=612\lp,clip,trim=#1]{cover_wrap}}}}}
 \newcommand{\schola}{\usefont{T1}{qcs}{m}{n}}
 
-% outside front: right half of the painting, 0.3in border except at the fold
-\coverimage{-198}{396bp 5.2bp 0 5.2bp}
+% outside front: right half of the painting
+\coverimage{396bp 0 0 0}
 \thispagestyle{empty}\null\clearpage
 
 % inside front: title page
@@ -107,7 +105,12 @@
 
 \song{Joy to the World}{joy}
 
+\song{Let All Mortal Flesh Keep Silence}{let_all_mortal}
+
 \song{Lo, How a Rose E'er Blooming}{lo}
+
+\index{Coventry Carol, The!Lully, Lulla, Lullay (Stopford)}
+\song{Lully, Lulla, Lullay}{lully_lulla}
 
 \song{No\"el Nouvelet}{noel_nouvelet}
 
@@ -120,6 +123,11 @@
 \song{O Little Town of Bethlehem!Forest Green}{o_little_town_2}
 
 \song{O Little Town of Bethlehem!Redner}{o_little_town}
+
+\index{On This Day Earth Shall Ring!Personent Hodie}
+\song{Personent Hodie}{personent}
+
+\song{People, Look East}{people_look_east}
 
 \song{R\a'iu R\a'iu Ch\a'iu}{riu}
 
@@ -134,6 +142,9 @@
 
 \index{On Christmas Night!Sussex Carol, The}
 \song{Sussex Carol, The}{sussex}
+
+\index{My Dancing Day!Tomorrow Shall Be My Dancing Day}
+\song{Tomorrow Shall Be My Dancing Day}{dancing_day}
 
 \index{Here We Come a-Wassailing!Wassail Song, The}
 \song{Wassail Song, The}{wassail_song}
@@ -208,7 +219,7 @@ Welcome Yule!
 \clearpage
 
 % outside back: left half of the painting
-\coverimage{-176.4}{0 5.2bp 396bp 5.2bp}
+\coverimage{0 0 396bp 0}
 \thispagestyle{empty}
 \null
 

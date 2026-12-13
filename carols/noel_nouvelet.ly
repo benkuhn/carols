@@ -3,7 +3,7 @@
 \header {
   title = "Noël Nouvelet"
   poet = "Traditional French"
-  translator = "trans. P.S.B."
+  translator = "trans. anonymous"
   composer = "Traditional French"
 }
 
@@ -14,15 +14,13 @@ global = {
 
 sopMusic = \relative c'' {
   g8 d' e c |
-  d4 bes |
-  c8 c16[ d] bes8 a |
+  \tieDashed d8~ d \tieSolid bes4 |
+  c8 \slurDashed c16( d) \slurSolid bes8 a |
   g2 | \break
 
-  \slurDashed
-  g8( d') e c |
-  \slurSolid
-  d4 bes |
-  c8 c16[ d] bes8 a |
+  g8 d' e c |
+  \tieDashed d8~ d \tieSolid bes4 |
+  c8 \slurDashed c16( d) \slurSolid bes8 a |
   g2 | \break
 
   bes4 a8 g |
@@ -38,15 +36,13 @@ sopMusic = \relative c'' {
 
 altoMusic = \relative c' {
   g'8 d g g |
-  d4 g |
-  e8 e g fis |
+  \tieDashed d8~ d \tieSolid g4 |
+  e8 \tieDashed e16~ e \tieSolid g8 fis |
   d2 |
 
-  \slurDashed
-  g8( d) g g |
-  \slurSolid
-  d4 g |
-  e8 e g fis |
+  g8 d g g |
+  \tieDashed d8~ d \tieSolid g4 |
+  e8 \tieDashed e16~ e \tieSolid g8 fis |
   d2 |
 
   d4 e8 e |
@@ -61,46 +57,46 @@ altoMusic = \relative c' {
 }
 altoWords = \lyricmode {
   \set stanza = #"1. "
-  \markup\italic “No -- \markup\italic ël \markup\italic nou -- \markup\italic ve -- \markup\italic let,”
-  come let us sing \markup\italic “no -- \markup\italic ël;”
   \set ignoreMelismata = ##t
-  Let us faith -- ful folk,
-  \unset ignoreMelismata
-  cry out our thanks to God!
-
-  Sing we \markup\italic “no -- \markup\italic ël,”
-  un -- to the ti -- ny King,
-  \markup\italic “No -- \markup\italic ël \markup\italic nou -- \markup\italic ve -- \markup\italic let,”
-  come let us sing \markup\italic “no -- \markup\italic ël.”
+  Sing we now of Christ -- _ mas, No -- ël, _ sing we here!
+  Hear our grate -- ful prai -- _ ses to the _ babe so dear.
+  Sing we No -- ël, the King is born, No -- ël!
+  Sing we now of Christ -- mas, sing we _ now No -- ël!
 }
 altoWordsII = \lyricmode {
   \set stanza = #"2. "
-  Prais -- es to our Lord, our Sav -- ior Je -- sus Christ,
   \set ignoreMelismata = ##t
-  Come to earth as man,
-  \unset ignoreMelismata
-  as man to live and die,
-
+  An -- gels called to shep -- _ herds, “Leave your _ flocks at rest,
+  jour -- ney forth to Beth -- le -- hem, find the _ lamb -- kin blest.”
 }
 altoWordsIII = \lyricmode {
-  \markup\italic No -- \markup\italic ël \markup\italic nou -- \markup\italic ve -- \markup\italic let, \markup\italic No -- \markup\italic ël \markup\italic chan -- \markup\italic tons \markup\italic i -- \markup\italic ci,
-  \markup\italic Dé -- \markup\italic vo -- \markup\italic tes \markup\italic gens, \markup\italic cri -- \markup\italic ons \markup\italic à \markup\italic Dieu \markup\italic mer -- \markup\italic ci!
-
-  \markup\italic Chan -- \markup\italic tons \markup\italic No -- \markup\italic ël \markup\italic pour \markup\italic le \markup\italic Roi \markup\italic nou -- \markup\italic ve -- \markup\italic let!
-  \markup\italic No -- \markup\italic ël \markup\italic nou -- \markup\italic ve -- \markup\italic let, \markup\italic No -- \markup\italic ël \markup\italic chan -- \markup\italic tons \markup\italic i -- \markup\italic ci!
+  \set stanza = #"3. "
+  \set ignoreMelismata = ##t
+  In Beth -- le -- hem they found Him; Jo -- seph and Ma -- ry mild,
+  Seat -- ed by the man -- _ ger, watch -- ing the ho -- ly Child.
+}
+altoWordsIV = \lyricmode {
+  \set stanza = #"4. "
+  \set ignoreMelismata = ##t
+  From the east -- ern coun -- _ try came the _ kings a -- far,
+  Bear -- ing gifts to Beth -- le -- hem guid -- ed _ by a star.
+}
+altoWordsV = \lyricmode {
+  \set stanza = #"5. "
+  \set ignoreMelismata = ##t
+  Gold and myrrh they took _ there, gifts of _ great -- est price;
+  There was ne’er a place on earth so like _ par -- a -- dise.
 }
 
 tenorMusic = \relative c' {
   g8 bes c c |
-  bes4 d |
-  c8 g d' d |
+  \tieDashed bes8~ bes \tieSolid d4 |
+  c8 \tieDashed g16~ g \tieSolid d'8 d |
   bes2 |
 
-  \slurDashed
-  g8( bes) c c |
-  \slurSolid
-  bes4 d |
-  c8 g d' d |
+  g8 bes c c |
+  \tieDashed bes8~ bes \tieSolid d4 |
+  c8 \tieDashed g16~ g \tieSolid d'8 d |
   bes2 |
 
   bes4 c8 c |
@@ -116,15 +112,13 @@ tenorMusic = \relative c' {
 
 bassMusic = \relative c' {
   g8 g c, e |
-  g4 g |
-  c,8 c d d |
+  \tieDashed g8~ g \tieSolid g4 |
+  c,8 \tieDashed c16~ c \tieSolid d8 d |
   g2 |
 
-  \slurDashed
-  g8( g) c,8 e |
-  \slurSolid
-  g4 g |
-  c,8 c d d |
+  g8 g c, e |
+  \tieDashed g8~ g \tieSolid g4 |
+  c,8 \tieDashed c16~ c \tieSolid d8 d |
   g2 |
 
   g4 a8 a |
@@ -145,9 +139,11 @@ bassMusic = \relative c' {
       \new Voice = "sopranos" { \voiceOne << \global \sopMusic >> }
       \new Voice = "altos" { \voiceTwo << \global \altoMusic >> }
     >>
+    \new Lyrics = "altosV"  \with { alignBelowContext = #"women" } \lyricsto "sopranos" \altoWordsV
+    \new Lyrics = "altosIV"  \with { alignBelowContext = #"women" } \lyricsto "sopranos" \altoWordsIV
     \new Lyrics = "altosIII"  \with { alignBelowContext = #"women" } \lyricsto "sopranos" \altoWordsIII
     \new Lyrics = "altosII"  \with { alignBelowContext = #"women" } \lyricsto "sopranos" \altoWordsII
-    \new Lyrics = "altos"  \with { alignBelowContext = #"women"  } \lyricsto "sopranos" \altoWords
+    \new Lyrics = "altos"  \with { alignBelowContext = #"women" } \lyricsto "sopranos" \altoWords
    \new Staff = men <<
       \clef bass
       \new Voice = "tenors" { \voiceOne << \global \tenorMusic >> }
