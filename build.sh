@@ -51,4 +51,10 @@ if [ $MODE == "booklet" ]; then
 fi
 
 $DOCKER pdflatex book.tex
-mv book.pdf $MODE.pdf
+
+if [ $MODE == "booklet" ]; then
+    $DOCKER pdflatex impose.tex
+    mv impose.pdf booklet.pdf
+else
+    mv book.pdf handout.pdf
+fi

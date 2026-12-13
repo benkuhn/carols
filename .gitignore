@@ -9,3 +9,5 @@ book.idx
 modes/curmode.tex
 book.fdb_latexmk
 book.fls
+impose.aux
+impose.log
