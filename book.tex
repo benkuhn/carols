@@ -28,8 +28,6 @@
 %
 % Positions are in "logical" points of the 5.5x8.5in (396x612bp) page, so
 % the cover scales with the page in handout mode like the carols do.
-\newif\iftitleoutside   % \titleoutsidetrue: also print the title on the front
-\definecolor{covertext}{HTML}{F4EEDC}
 \newlength{\lp}
 \newcommand{\coverimage}[2]{% #1 = x of the image's left edge, #2 = trim
   \AddToShipoutPictureBG*{\setlength{\lp}{\dimexpr\paperheight/612\relax}%
@@ -39,14 +37,6 @@
 
 % outside front: right half of the painting, 0.3in border except at the fold
 \coverimage{-198}{396bp 5.2bp 0 5.2bp}
-\iftitleoutside
-  \AddToShipoutPictureFG*{\setlength{\lp}{\dimexpr\paperheight/612\relax}%
-    \setlength{\unitlength}{\lp}\AtPageCenter{%
-      \put(-10.8,214){\makebox(0,0){\color{covertext}\schola
-        \resizebox{230\lp}{!}{Christmas Carols}}}%
-      \put(-10.8,184){\makebox(0,0){\color{covertext}\usefont{T1}{qcs}{m}{it}%
-        \resizebox{!}{10\lp}{compiled by Ben Kuhn}}}}}
-\fi
 \thispagestyle{empty}\null\clearpage
 
 % inside front: title page
