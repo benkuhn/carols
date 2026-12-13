@@ -1,0 +1,9 @@
+% Imposes book.pdf (5.5x8.5in pages, built in booklet mode) two to a sheet
+% in booklet order. pdfpages turns the pages sideways on portrait letter
+% sheets (every other sheet upside down), so print it double-sided with the
+% default flip on the long edge, then fold and staple down the middle.
+\documentclass[letterpaper]{article}
+\usepackage{pdfpages}
+\begin{document}
+\includepdf[pages=-,booklet=true,landscape]{book.pdf}
+\end{document}
