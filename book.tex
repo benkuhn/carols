@@ -1,8 +1,9 @@
 \input{modes/curmode.tex}
-\title{\Huge Christmas Carols}
-\author{compiled by Ben Kuhn}
-\date{December 14, 2025}
 \usepackage{graphicx}
+\usepackage{eso-pic}
+\usepackage{xcolor}
+\usepackage{intcalc}
+\usepackage[T1,OT1]{fontenc} % T1 for the cover's TeX Gyre Schola; body stays OT1
 \graphicspath{ {images/} }
 \usepackage{pdfpages}
 % We can compile either in booklet or in handout mode. curmode.tex
@@ -17,15 +18,47 @@
 
 \begin{document}
 
-%%% title page
-\maketitle
-\thispagestyle{empty} % needs to be after \maketitle
-% cover image
-\begin{figure}[h]
-\vspace{1.5cm}
-\includegraphics[width=\textwidth]{cover}
-\centering
-\end{figure}
+%%% cover
+% images/cover_wrap.jpg is an 11x8.5in wraparound (792x612bp): its right
+% half is the outside front cover and its left half the outside back. In
+% booklet mode the first and last pages print side by side on the outer
+% sheet, so the halves meet at the fold. Home printers can't print to the
+% edge, so the painting gets an even white border on the three outer edges
+% of each cover and none at the fold.
+%
+% Positions are in "logical" points of the 5.5x8.5in (396x612bp) page, so
+% the cover scales with the page in handout mode like the carols do.
+\newif\iftitleoutside   % \titleoutsidetrue: also print the title on the front
+\definecolor{covertext}{HTML}{F4EEDC}
+\newlength{\lp}
+\newcommand{\coverimage}[2]{% #1 = x of the image's left edge, #2 = trim
+  \AddToShipoutPictureBG*{\setlength{\lp}{\dimexpr\paperheight/612\relax}%
+    \setlength{\unitlength}{\lp}\AtPageCenter{\put(#1,-284.4){%
+      \includegraphics[width=374.4\lp,clip,trim=#2]{cover_wrap}}}}}
+\newcommand{\schola}{\usefont{T1}{qcs}{m}{n}}
+
+% outside front: right half of the painting, 0.3in border except at the fold
+\coverimage{-198}{396bp 5.2bp 0 5.2bp}
+\iftitleoutside
+  \AddToShipoutPictureFG*{\setlength{\lp}{\dimexpr\paperheight/612\relax}%
+    \setlength{\unitlength}{\lp}\AtPageCenter{%
+      \put(-10.8,214){\makebox(0,0){\color{covertext}\schola
+        \resizebox{230\lp}{!}{Christmas Carols}}}%
+      \put(-10.8,184){\makebox(0,0){\color{covertext}\usefont{T1}{qcs}{m}{it}%
+        \resizebox{!}{10\lp}{compiled by Ben Kuhn}}}}}
+\fi
+\thispagestyle{empty}\null\clearpage
+
+% inside front: title page
+\thispagestyle{empty}
+\begin{center}\schola
+  \vspace*{0.22\textheight}
+  {\fontsize{34}{40}\selectfont Christmas Carols\par}
+  \vspace{1.2em}
+  {\large\itshape compiled by Ben Kuhn\par}
+  \vfill
+  {\footnotesize\itshape Cover: Gerhard Richter, \emph{Drei Kerzen} (1982)\par}
+\end{center}
 \clearpage
 
 %%% index
@@ -126,5 +159,67 @@
 
 \index{Greensleeves!What Child Is This?}
 \song{What Child Is This?}{what_child}
+
+%%% back cover
+\clearpage
+% booklets are printed in sheets of four pages: pad so that the poem is on
+% the inside back cover and the painting on the outside back
+\ifbookletmode
+  \loop\ifnum\intcalcMod{\value{page}}{4}<3
+    \thispagestyle{empty}\null\clearpage
+  \repeat
+\fi
+
+% inside back: poem
+\thispagestyle{empty}
+{\schola\fontsize{11}{14}\selectfont
+\vspace*{\fill}
+\begin{center}{\LARGE The Shortest Day\par}\end{center}
+\vspace{1em}
+% the poem is a block as wide as its longest line, centred under the title
+\newlength{\poemwidth}
+\settowidth{\poemwidth}{And everywhere down the centuries of the snow-white world}
+\begin{center}\begin{minipage}{\poemwidth}
+So the Shortest Day came and the year died\\
+And everywhere down the centuries of the snow-white world\\
+Came people singing, dancing,\\
+To drive the dark away.
+
+\medskip
+They lighted candles in the winter trees;\\
+They hung their homes with evergreen;\\
+They burned beseeching fires all night long\\
+To keep the year alive.
+
+\medskip
+And when the new year's sunshine blazed awake\\
+They shouted, reveling.\\
+Through all the frosty ages you can hear them\\
+Echoing behind us -- listen!
+
+\medskip
+All the long echoes, sing the same delight,\\
+This Shortest Day,\\
+As promise wakens in the sleeping land:\\
+They carol, feast, give thanks,\\
+And dearly love their friends,\\
+And hope for peace.
+
+\medskip
+And so do we, here, now,\\
+This year and every year.\\
+Welcome Yule!
+
+\medskip
+\hfill\itshape --- Susan Cooper
+\end{minipage}\end{center}
+\vspace*{\fill}
+\par}
+\clearpage
+
+% outside back: left half of the painting
+\coverimage{-176.4}{0 5.2bp 396bp 5.2bp}
+\thispagestyle{empty}
+\null
 
 \end{document}
