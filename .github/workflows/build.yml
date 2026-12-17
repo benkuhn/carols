@@ -32,3 +32,12 @@ jobs:
       with:
         name: booklet
         path: booklet.pdf
+    - name: Compile print-shop files
+      run: ./build.sh print
+    - name: Archive print-shop files
+      uses: actions/upload-artifact@v4
+      with:
+        name: print
+        path: |
+          print.pdf
+          print_cover.pdf

@@ -11,3 +11,7 @@ book.fdb_latexmk
 book.fls
 impose.aux
 impose.log
+print.aux
+print.log
+print_cover.aux
+print_cover.log

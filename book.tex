@@ -19,10 +19,12 @@
 \begin{document}
 
 %%% cover
-% images/cover_wrap.jpg is an 11x8.5in wraparound (792x612bp) that fades to
-% white at its outer edges: its right half is the outside front cover and
-% its left half the outside back. In booklet mode the first and last pages
-% print side by side on the outer sheet, so the halves meet at the fold.
+% images/cover_wrap.jpg is an 11.25x8.75in wraparound at 300dpi (810x630bp):
+% the 11x8.5in cover plus 0.125in of bleed on every edge, which print.tex
+% uses for print shops. Inside the bleed, its right half is the outside front
+% cover and its left half the outside back. In booklet mode the first and
+% last pages print side by side on the outer sheet, so the halves meet at
+% the fold.
 %
 % Positions are in "logical" points of the 5.5x8.5in (396x612bp) page, so
 % the cover scales with the page in handout mode like the carols do.
@@ -33,8 +35,8 @@
       \includegraphics[width=396\lp,height=612\lp,clip,trim=#1]{cover_wrap}}}}}
 \newcommand{\schola}{\usefont{T1}{qcs}{m}{n}}
 
-% outside front: right half of the painting
-\coverimage{396bp 0 0 0}
+% outside front: right half of the painting, bleed trimmed off
+\coverimage{405bp 9bp 9bp 9bp}
 \thispagestyle{empty}\null\clearpage
 
 % inside front: title page
@@ -218,8 +220,8 @@ Welcome Yule!
 \par}
 \clearpage
 
-% outside back: left half of the painting
-\coverimage{0 0 396bp 0}
+% outside back: left half of the painting, bleed trimmed off
+\coverimage{9bp 9bp 405bp 9bp}
 \thispagestyle{empty}
 \null
 
