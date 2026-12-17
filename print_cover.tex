@@ -1,0 +1,23 @@
+% Cover spreads for print shops that want the cover as a separate file:
+% page 1 is the outside (back | front), page 2 the inside (inside front |
+% inside back), each 11x8.5in plus 0.125in bleed on every edge
+% (11.25x8.75in). Built from book.pdf in booklet mode.
+\documentclass{article}
+\usepackage[paperwidth=11.25in,paperheight=8.75in,margin=0pt]{geometry}
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\graphicspath{{images/}}
+\pdfximage{book.pdf}
+\edef\lastpage{\the\pdflastximagepages}
+\pagestyle{empty}
+\setlength{\unitlength}{1bp}
+\begin{document}
+% outside: the whole wraparound, bleed included
+\AddToShipoutPictureBG*{\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{cover_wrap}}}
+\null\newpage
+% inside: the title page on the left, the poem on the right, no bleed needed
+\AddToShipoutPictureBG*{%
+  \put(9,9){\includegraphics[page=2]{book.pdf}}%
+  \put(405,9){\includegraphics[page=\numexpr\lastpage-1\relax]{book.pdf}}}
+\null
+\end{document}

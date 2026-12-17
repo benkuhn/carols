@@ -1,0 +1,30 @@
+% Print-shop version of the booklet: every page as a single 5.5x8.5in page
+% plus 0.125in bleed on every edge (5.75x8.75in), in reading order, cover
+% included. Built from book.pdf in booklet mode, so the page count is
+% already a multiple of four.
+%
+% The outside covers are drawn straight from images/cover_wrap.jpg, which
+% has the bleed built in; the other pages are book.pdf's pages centred on
+% the larger sheet, so their bleed is plain white.
+\documentclass{article}
+\usepackage[paperwidth=5.75in,paperheight=8.75in,margin=0pt]{geometry}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\graphicspath{{images/}}
+\pdfximage{book.pdf}
+\edef\lastpage{\the\pdflastximagepages}
+\usepackage{eso-pic}
+\newcommand{\coverpage}[1]{% #1 = trim selecting the half, with bleed
+  \AddToShipoutPictureBG*{\put(0,0){%
+    \includegraphics[width=\paperwidth,height=\paperheight,clip,trim=#1]{cover_wrap}}}%
+  \null\newpage}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\setlength{\unitlength}{1bp}
+\begin{document}
+% outside front: the right half of the wraparound plus its bleed
+\coverpage{396bp 0 0 0}
+\includepdf[pages={2-\the\numexpr\lastpage-1\relax},noautoscale]{book.pdf}
+% outside back: the left half
+\coverpage{0 0 396bp 0}
+\end{document}
